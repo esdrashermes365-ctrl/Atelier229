@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier 229 — Prêt-à-porter, Cotonou</title>
+<meta name="description" content="Atelier 229 — vêtements et accessoires conçus à Cotonou. Filtres par taille, couleur et prix, commande simple via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">ATELIER <span>229</span></a>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Rechercher">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" id="wishlistToggle" aria-label="Favoris">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+        <span class="badge" id="wishlistBadge">0</span>
+      </button>
+      <button class="icon-btn" id="cartToggle" aria-label="Panier">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <input type="text" id="searchInput" placeholder="Rechercher un article...">
+    <button class="icon-btn" id="searchClose" aria-label="Fermer">✕</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-swatch">
+      <img class="hero-image" src="images/une_couturiere.jpg" alt="Couturière dans son atelier">
+      <div class="hero-texture"></div>
+    </div>
+    <div class="hero-content">
+      <p class="eyebrow">Collection Harmattan</p>
+      <h1>Des pièces pensées<br>pour Cotonou.</h1>
+      <p class="hero-sub">Coupes simples, matières solides, prix honnêtes. Conçu ici, porté partout.</p>
+      <a href="#catalogue" class="btn btn-dark">Découvrir la collection</a>
+    </div>
+  </section>
+
+  <!-- ================= PROMO BANNER ================= -->
+  <div class="promo-banner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    Livraison à Cotonou sous 48h · Paiement à la commande via WhatsApp
+  </div>
+
+  <!-- ================= CATALOGUE ================= -->
+  <section class="catalogue" id="catalogue">
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-icon-btn" id="filterOpenBtn" aria-label="Filtres">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        <span class="filter-badge hidden" id="filterActiveBadge">0</span>
+      </button>
+      <div class="chip-row" id="chipRow">
+        <button class="chip active" data-cat="tous">Tout</button>
+        <button class="chip" data-cat="hauts">Hauts</button>
+        <button class="chip" data-cat="bas">Bas</button>
+        <button class="chip" data-cat="accessoires">Accessoires</button>
+      </div>
+    </div>
+
+    <div class="catalogue-head">
+      <h2 id="catalogueTitle">Tout</h2>
+      <span class="result-count" id="resultCount">10 articles</span>
+    </div>
+
+    <p class="empty-state hidden" id="emptyState">Aucun article ne correspond à ta recherche.</p>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-logo">ATELIER <span>229</span></p>
+      <p class="footer-blurb">Vêtements et accessoires conçus et assemblés à Cotonou, Bénin.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <a href="#catalogue">Tout</a>
+      <a href="#catalogue">Hauts</a>
+      <a href="#catalogue">Bas</a>
+      <a href="#catalogue">Accessoires</a>
+    </div>
+    <div class="footer-col">
+      <h4>Infos</h4>
+      <a href="#">Livraison</a>
+      <a href="#">Retours</a>
+      <a href="#">Nous contacter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Atelier 229 — projet de démonstration</span>
+    <span>Réalisé par Hermes Esdras Gnanhouele</span>
+  </div>
+</footer>
+
+<!-- ================= FILTER MODAL ================= -->
+<div class="modal-overlay" id="filterOverlay">
+  <div class="filter-panel" role="dialog" aria-modal="true" aria-label="Filtres">
+    <div class="filter-panel-head">
+      <h3>Filtres</h3>
+      <button class="icon-btn" id="filterCloseBtn" aria-label="Fermer">✕</button>
+    </div>
+
+    <div class="filter-panel-body">
+      <div class="filter-group">
+        <label class="filter-label" for="sortSelect">Trier par</label>
+        <select id="sortSelect" class="sort-select">
+          <option value="default">Nouveautés</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label-row">
+          <span class="filter-label">Gamme de prix</span>
+          <span class="price-range-label" id="priceRangeLabel">0 — 40 000 FCFA</span>
+        </div>
+        <div class="range-slider">
+          <div class="range-track"></div>
+          <div class="range-fill" id="rangeFill"></div>
+          <input type="range" id="priceMin" min="0" max="40000" step="1000" value="0">
+          <input type="range" id="priceMax" min="0" max="40000" step="1000" value="40000">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Tailles</span>
+        <div class="pill-grid" id="sizeGrid">
+          <button class="pill-select" data-size="XS">XS</button>
+          <button class="pill-select" data-size="S">S</button>
+          <button class="pill-select" data-size="M">M</button>
+          <button class="pill-select" data-size="L">L</button>
+          <button class="pill-select" data-size="XL">XL</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Couleur</span>
+        <div class="color-grid" id="colorGrid"></div>
+      </div>
+    </div>
+
+    <div class="filter-panel-foot">
+      <button class="btn btn-outline btn-block" id="filterClearBtn">Réinitialiser</button>
+      <button class="btn btn-dark btn-block" id="filterApplyBtn">Appliquer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= QUICK VIEW MODAL ================= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Détail du produit">
+    <button class="icon-btn modal-close" id="modalClose" aria-label="Fermer">✕</button>
+    <div class="modal-swatch" id="modalSwatch"><div class="hero-texture"></div></div>
+    <div class="modal-info">
+      <p class="modal-category" id="modalCategory">Hauts</p>
+      <h3 id="modalName">Nom du produit</h3>
+      <p class="modal-price" id="modalPrice">0 FCFA</p>
+      <div class="size-picker" id="modalSizes"></div>
+      <div class="qty-picker">
+        <button id="qtyMinus" aria-label="Diminuer">−</button>
+        <span id="qtyValue">1</span>
+        <button id="qtyPlus" aria-label="Augmenter">+</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-dark btn-block" id="addToCartBtn">Ajouter au panier</button>
+        <button class="btn btn-outline-icon" id="modalWishlistBtn" aria-label="Ajouter aux favoris">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="drawer-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Votre panier</h3>
+    <button class="icon-btn" id="cartClose" aria-label="Fermer">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <p class="empty-state hidden" id="cartEmpty">Votre panier est vide.</p>
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong id="cartTotal">0 FCFA</strong>
+    </div>
+    <a href="#" target="_blank" class="btn btn-whatsapp btn-block" id="whatsappBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.6-1.4 1.2-2 1.3-.5.1-1.2.1-1.9-.1a17 17 0 0 1-4.6-2.9 10.5 10.5 0 0 1-2.1-2.6c-.6-1-.2-1.5.1-1.8l.6-.6c.2-.2.3-.4.1-.8l-.9-2.1c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4C4.9 7 4.6 7.7 4.6 8.6c0 1 .7 2 .8 2.1.1.2 2 3.1 4.9 4.3 2.9 1.2 2.9.8 3.4.8.5 0 1.6-.6 1.9-1.3.2-.6.2-1.1.2-1.2Z"/></svg>
+      Commander via WhatsApp
+    </a>
+  </div>
+</aside>
+
+<!-- ================= BOTTOM TAB BAR (mobile) ================= -->
+<nav class="tab-bar" id="tabBar">
+  <button class="tab-btn active" id="tabShop" aria-label="Boutique">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5Z"/></svg>
+    <span>Boutique</span>
+  </button>
+  <button class="tab-btn" id="tabSearch" aria-label="Rechercher">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Recherche</span>
+  </button>
+  <button class="tab-btn" id="tabWishlist" aria-label="Favoris">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+    <span>Favoris</span>
+    <span class="tab-badge hidden" id="tabWishlistBadge">0</span>
+  </button>
+  <button class="tab-btn" id="tabCart" aria-label="Panier">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span>Panier</span>
+    <span class="tab-badge hidden" id="tabCartBadge">0</span>
+  </button>
+</nav>
+
+<script src="js/app.js"></script>
+</body>
+</html>
